@@ -427,11 +427,70 @@
       font-size:14px;
     }
     .summary-stat-value{ font-weight:800; font-size:16px; }
+
+  .airline-readbacks {
+    --ars-ink: #17263b;
+    --ars-border: #cad4df;
+    color: var(--ars-ink);
+    font: 1rem/1.55 system-ui, sans-serif;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: clamp(.75rem, 3vw, 2rem);
+    box-sizing: border-box;
+  }
+  .airline-readbacks h1,
+  .airline-readbacks h2,
+  .airline-readbacks h3,
+  .airline-readbacks h4 { line-height: 1.25; margin: 0 0 .75rem; }
+  .airline-readbacks h2 { font-size: 1.45rem; }
+  .airline-readbacks h3 { font-size: 1.12rem; }
+  .airline-readbacks h4 { font-size: 1rem; margin-top: 1.2rem; }
+  .script-book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .75rem;
+  }
+  .script-book-grid button {
+    margin: 0;
+    min-height: 3rem;
+    overflow-wrap: anywhere;
+  }
+  #script-book h3 { margin: 1.5rem 0 .75rem; }
+  .airline-readbacks .ars-top { margin-bottom: 1rem; }
+  .airline-readbacks .ars-page { margin-block: .85rem 1.25rem; }
+  .airline-readbacks .ars-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: .85rem;
+  }
+  .airline-readbacks .ars-script {
+    padding: clamp(.8rem, 2vw, 1.25rem);
+    border: 1px solid var(--ars-border);
+    border-top: .23rem solid #315f8a;
+    border-radius: .45rem;
+    background: #fff;
+    overflow-wrap: anywhere;
+  }
+  .airline-readbacks .ars-deice { border-top-color: #a35217; }
+  .airline-readbacks .ars-anti { border-top-color: #277256; }
+  .airline-readbacks p { margin: 0 0 .72rem; }
+  .airline-readbacks p:last-child { margin-bottom: 0; }
+  .airline-readbacks .ars-response { color: #9d252c; font-weight: 700; }
+  .airline-readbacks .ars-note {
+    background: #fff6dc;
+    border-inline-start: .25rem solid #a46c0d;
+    padding: .5rem .65rem;
+  }
+  .airline-readbacks footer { color: #4a586a; font-size: .83rem; margin-top: .4rem; }
+  @media print {
+    .airline-readbacks .back-button { display: none; }
+    .airline-readbacks .ars-page { break-inside: avoid; }
+  }
   </style>
 </head>
 
 <body>
-  <div class="version-badge">v1.5.2</div>
+  <div class="version-badge">v1.5.3</div>
 
   <div class="container">
     <div class="header">
@@ -455,6 +514,7 @@
         <div class="menu-card" draggable="true" data-menu-id="dilution" role="button" tabindex="0" aria-label="Dilution Chart"><h3>📊 Dilution Chart</h3></div>
         <div class="menu-card" draggable="true" data-menu-id="aircraft" role="button" tabindex="0" aria-label="Aircraft Reference"><h3>✈️ Aircraft Reference</h3></div>
         <div class="menu-card" draggable="true" data-menu-id="airlines" role="button" tabindex="0" aria-label="Airline Codes"><h3>🛫 Airline Codes</h3></div>
+        <div class="menu-card" draggable="true" data-menu-id="script-book" role="button" tabindex="0" aria-label="Script Book"><h3>📖 Script Book</h3></div>
         <div class="menu-card" draggable="true" data-menu-id="pdfs" role="button" tabindex="0" aria-label="Documents & Links"><h3>📄 Documents & Links</h3></div>
         <div class="menu-card" draggable="true" data-menu-id="notes" role="button" tabindex="0" aria-label="Notes"><h3>📝 Notes</h3></div>
       </div>
@@ -801,6 +861,721 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
       </div>
     </div>
 
+    <!-- SCRIPT BOOK -->
+    <section class="page" id="script-book" aria-labelledby="script-book-title">
+      <button class="back-button" type="button" onclick="showPage('menu')">← Back to menu</button>
+      <div class="card">
+        <h2 id="script-book-title" tabindex="-1">Script Book</h2>
+        <h3>Airline and operator scripts</h3>
+        <div class="script-book-grid">
+          <button class="back-button" type="button" onclick="showPage('ars-allegiant')">Allegiant</button>
+          <button class="back-button" type="button" onclick="showPage('ars-american')">American Airlines</button>
+          <button class="back-button" type="button" onclick="showPage('ars-breeze')">Breeze</button>
+          <button class="back-button" type="button" onclick="showPage('ars-delta')">Delta</button>
+          <button class="back-button" type="button" onclick="showPage('ars-jazz')">Jazz</button>
+          <button class="back-button" type="button" onclick="showPage('ars-jetblue')">JetBlue</button>
+          <button class="back-button" type="button" onclick="showPage('ars-mountain-air-cargo')">Mountain Air Cargo</button>
+          <button class="back-button" type="button" onclick="showPage('ars-southwest')">Southwest</button>
+          <button class="back-button" type="button" onclick="showPage('ars-sun-country')">Sun Country Airlines</button>
+          <button class="back-button" type="button" onclick="showPage('ars-united')">United</button>
+          <button class="back-button" type="button" onclick="showPage('ars-ups')">UPS</button>
+          <button class="back-button" type="button" onclick="showPage('ars-pit')">911th Airlift Wing (PIT)</button>
+          <button class="back-button" type="button" onclick="showPage('ars-steel')">Air National Guard (STEEL)</button>
+          <button class="back-button" type="button" onclick="showPage('ars-general')">Aircraft Without Airline-Specific Scripts</button>
+        </div>
+        <h3>General and operations scripts</h3>
+        <div class="script-book-grid">
+          <button class="back-button" type="button" onclick="showPage('ars-ice-house')">Ice House Script</button>
+          <button class="back-button" type="button" onclick="showPage('ars-primary-truck')">Primary Truck Script for C/E Pads</button>
+          <button class="back-button" type="button" onclick="showPage('ars-deviations')">Deviation from Pre/Post De/Anti-Icing Readbacks</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-ice-house" aria-labelledby="ars-ice-house-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-ice-house-title" tabindex="-1">Ice House Script</h2>
+      <!-- Source PDF page 1 -->
+      <div class="ars-page" data-source-page="1">
+        <section class="ars-script">
+          <p>IH: Good (morning, afternoon, evening), _(call sign flt/ship/nose #)_ , please enter slot#_____ and pull up to the trucks.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>IH: “Our preferred configuration is engines idle, APU off, and brakes set. (What type of service do you require today?”)</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">*Note: Left wing (primary) truck in the assigned slot will take over the communication at this point and stop the aircraft at their discretion.</p>
+        </section>
+      <footer>Reference only · 10/1/2024</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-primary-truck" aria-labelledby="ars-primary-truck-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-primary-truck-title" tabindex="-1">Primary Truck Script for C/E Pads</h2>
+      <!-- Source PDF page 2 -->
+      <div class="ars-page" data-source-page="2">
+        <section class="ars-script">
+          <p>(After the Ice House has assigned the aircraft a slot)</p>
+          <p>“Continue forward into slot (1, 2, 3, 4, 5, 6 or 7 ), I’ll call your stop.</p>
+          <p>Park the aircraft: “Go ahead and stop there.”</p>
+          <p>“Advise when brakes are set and you’re configured.”</p>
+        </section>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-deviations" aria-labelledby="ars-deviations-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-deviations-title" tabindex="-1">Deviation from Pre/Post De/Anti-Icing Readbacks</h2>
+      <!-- Source PDF page 3 -->
+      <div class="ars-page" data-source-page="3">
+        <section class="ars-script">
+          <p class="ars-note">If at any time, out of the ordinary questions are asked by the flight crew or at unscripted times, a standard IDS/CDS response will be as follows:</p>
+          <p>IDS: “Captain, we are still in the process of __________ (deicing or anti-icing) your aircraft. Please stand by and we will contact you momentarily with your post-deicing report.”</p>
+          <p class="ars-note">If the deicing event is taking an excessive amount of time (10 minutes or more) due to high winds, heavy snow or ice accumulation, the pilot must be notified of the delay. This will allow the flight crew to understand the reason for the delay and what we are doing to complete the deicing event. A standard response will be as follows:</p>
+          <p>IDS: “Captain, we are still in the process of ___________ (deicing or anti-icing) the ________ (high wind, heavy snow or ice) is affecting the amount of time we need to safely remove the contamination from your aircraft. We will contact you momentarily with your post-deicing report.”</p>
+          <h3>If Physical Contact Is Made to Aircraft by Deice Truck</h3>
+          <p>IDS: “Aircraft (call sign), this is IDS, our equipment has contacted the (specific area of aircraft) and will require that an inspection take place by a qualified individual. Please notify your operations. We have ceased our operation and are standing by for further instructions.”</p>
+          <p class="ars-note">Await instructions from flight crew.</p>
+          <p class="ars-note">Note: Only a qualified third party is to visually inspect the aircraft. You are not qualified!</p>
+        </section>
+      <footer>Reference only · February 18, 2020</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-general" aria-labelledby="ars-general-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-general-title" tabindex="-1">Aircraft Without Airline-Specific Scripts</h2>
+      <!-- Source PDF page 4 -->
+      <div class="ars-page" data-source-page="4">
+        <section class="ars-script">
+          <h3>Pre-De/Anti-Ice Communication</h3>
+          <p>“Ship number ______ from IDS”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are standing by to de/anti-ice your aircraft using a type ___fluid in the final step. Is this correct?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Confirming that your brakes are set and your aircraft is configured for de/anti-icing”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are approaching your aircraft; please stand by on this frequency.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 9/10/15</footer>
+      </div>
+      <!-- Source PDF page 5 -->
+      <div class="ars-page" data-source-page="5">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Ship number ________ from IDS standing by with required de/anti-icing information”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Your aircraft was deiced using Type 1 fluid at a _____% mixture and a freeze point of__________ F°. Start time of last step was________ My employee number is_____. The aircraft has been inspected and found clean and clear of all contaminants”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“All of our equipment is clear of your aircraft contact Ground Control for taxi instructions.”</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Ship number ________ from IDS standing by with required de/anti-icing information”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“Your aircraft anti-iced using Clariant Safewing MP 4 Launch Type 4 fluid at 100%. Start time of last step was______ My employee number is ________. The aircraft has been inspected and found clean and clear of all contaminants”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“All of our equipment is clear of your aircraft contact Ground Control for taxi instructions.”</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 9/10/15</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-allegiant" aria-labelledby="ars-allegiant-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-allegiant-title" tabindex="-1">Allegiant</h2>
+      <!-- Source PDF page 6 -->
+      <div class="ars-page" data-source-page="6">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“Allegiant flight #_______. Confirm brakes are set and your aircraft is configured for deicing.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Our deicing equipment is approaching the aircraft, what type of service may we provide for you today?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Stand by on this frequency for post de/anti-icing information”</p>
+          <p class="ars-note">*Note: Advise crew when beginning the Type 4 application.</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 9/12/16</footer>
+      </div>
+      <!-- Source PDF page 7 -->
+      <div class="ars-page" data-source-page="7">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Allegiant flight #______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Deicing and aircraft inspection complete. Inland Technologies Safetemp ES Plus Type 1 fluid, at _____% began at __:__ (24 hour) local time. The current local time is __:__(24hour). Aircraft is clear of contamination. Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Allegiant flight #______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“De/anti-icing and aircraft inspection complete. The final application of Clariant Safewing MP 4 Launch Type 4 fluid at 100% began at __:__(24hour) local time. The current local time is __:__(24hour). Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 17SEP2025</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-american" aria-labelledby="ars-american-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-american-title" tabindex="-1">American Airlines</h2>
+      <!-- Source PDF page 8 -->
+      <div class="ars-page" data-source-page="8">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“Captain, American N #_______, this is IDS, please prepare the aircraft for deicing.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Captain, American N #_______, what type of service may we provide you with?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Captain, American N #________, please confirm that your brakes are set and that you are configured for de/anti-icing.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Please stand by on this frequency for your post de/anti-icing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Note: Contact with aircraft by N-number.</p>
+        </section>
+      <footer>Reference only · Revised 9/25/24</footer>
+      </div>
+      <!-- Source PDF page 9 -->
+      <div class="ars-page" data-source-page="9">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“American N #____ this is IDS, are you ready to copy your deicing information?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 (Deice Only) Response</h4>
+          <p>“Captain, American N #____, deicing complete. Post deicing check complete (incude tactile check, when necessary). Deicing personnel and equipment are safely away, please contact Ground Control for taxi instructions.”</p>
+          <h4>Type 1 (Holdover) Response</h4>
+          <p>“Captain, American N # ____, you have been anti-iced with Type 1 Inland Technologies Safetemp ES Plus, starting at ____local time. Post deicing/antiicing check complete (include tactile check, when necessary). Deicing personnel and equipment are safely away, please hold position and contact Ground Control for taxi instructions.”</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“American N # ____, this is IDS, are you ready to copy your de/anti-icing information?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“Captain, American N #_____, you have been anti-iced with Clariant Safewing MP 4 Launch Type 4 fluid at 100%. Starting at ____ local time. Post deicing/anti-icing check complete (include tactile check, when necessary). Deicing personnel and equipment are safely away, please hold position and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-note">Note: Contact with aircraft by N-number.</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 9/24/26</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-breeze" aria-labelledby="ars-breeze-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-breeze-title" tabindex="-1">Breeze</h2>
+      <!-- Source PDF page 10 -->
+      <div class="ars-page" data-source-page="10">
+        <section class="ars-script">
+          <h3>Pre-Deicing Communication</h3>
+          <p>“Breeze N#______ from IDS”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Confirming that your engines are at idle, brakes are set, and your aircraft is configured for de/anti-icing”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“What type of service do you require today?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are approaching your aircraft; please stand by on this frequency.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · 10/2/2026</footer>
+      </div>
+      <!-- Source PDF page 11 -->
+      <div class="ars-page" data-source-page="11">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Breeze N #______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Deicing and aircraft inspection complete. Inland Technologies Safetemp ES Plus Type 1 fluid, at _____% began at __:__ (24 hour) local time. Your aircraft is free and clear of contamination. Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Breeze N #______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“De/anti-icing and aircraft inspection complete. The final application of Clariant Safewing MP 4 Launch Type 4 fluid at 100% began at __:__(24hour) local time. Your aircraft is free and clear of contamination. Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · 02OCT2026</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-delta" aria-labelledby="ars-delta-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-delta-title" tabindex="-1">Delta</h2>
+      <!-- Source PDF page 12 -->
+      <div class="ars-page" data-source-page="12">
+        <section class="ars-script">
+          <h3>Pre-Deicing Communication</h3>
+          <p class="ars-note">(Flaps note: The deice crews will anticipate the flaps being configured for anti-icing unless previously notified by the flight crew.)</p>
+          <p>IDS: “Ship number_____, set brakes with engines at idle.”</p>
+          <p class="ars-response">Flight crew: “Roger, ship #____, brakes set, engines at idle. “(Crew will request only one of the three options listed below)</p>
+          <p class="ars-response">1.) “This is ship #___, we require deicing – wings and tail only.”</p>
+          <p>IDS: “Roger, ship # ___, requires deicing – wings and tail only.”</p>
+          <p class="ars-response">2.) “This is ship # ___, we require deicing.”</p>
+          <p>IDS: “Roger, ship # ___, requires deicing.”</p>
+          <p class="ars-response">3.) “This is ship # ___, we require deicing and anti-icing.”</p>
+          <p>IDS: “Roger ship # ___, requires deicing and anti-icing. The T-4 fluid brand will be Clariant Safewing MP 4 Launch at 100%. Please confirm when ready.”</p>
+          <p class="ars-response">Flight crew: “Roger, ship # ___ is ready.”</p>
+          <p>IDS: “Roger ship number____, standby on this frequency for your post de/anti-icing information.”</p>
+        </section>
+      <footer>Reference only · Revised 09/24/26</footer>
+      </div>
+      <!-- Source PDF page 13 -->
+      <div class="ars-page" data-source-page="13">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <h4>(CRJ 200)</h4>
+          <p>IDS: “Ship#____de/anti-icing, tactile, and aircraft inspection complete.</p>
+          <h4>(All Other Aircraft)</h4>
+          <p>IDS: “Ship #____ de/anti-icing and aircraft inspection complete.”</p>
+          <h4>Forced Air Response</h4>
+          <p>IDS: “Ship#___, the final process used was forced air with Type 1 fluid with no holdover time.”</p>
+          <p class="ars-response">Captain: “The final process used forced air with Type 1 fluid with no holdover time.</p>
+          <h4>Type 1 Response</h4>
+          <p>IDS: “Type 1 fluid application started at HH:MM. No Type 2 or 4 was used. “</p>
+          <p class="ars-response">Captain: “Type 1 fluid application started at HH:MM. No Type 2 or 4 was used. “</p>
+          <p>IDS: “Do not move the aircraft under power until you have been given the all-clear salute and have contacted Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Captain: “Roger ship #____.”</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <h4>(CRJ 200)</h4>
+          <p>IDS: “Ship#____de/anti-icing, tactile, and aircraft inspection complete.</p>
+          <h4>(All Other Aircraft)</h4>
+          <p>IDS: “Ship #____ de/anti-icing and aircraft inspection complete.”</p>
+          <p class="ars-response">Captain: “Roger ship #____.”</p>
+          <p>IDS: “Ship #____, Type 4 application with Clariant Safewing MP 4 Launch started at HH:MM.”</p>
+          <p class="ars-response">Captain: “Roger ship #____type 4, Clariant Safewing MP 4 Launch started at HH:MM.”</p>
+          <p>IDS: “Do not move the aircraft under power until you have been given the all-clear salute and have contacted Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Captain: “Roger ship #____.”</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 9/23/24</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-jazz" aria-labelledby="ars-jazz-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-jazz-title" tabindex="-1">Jazz</h2>
+      <!-- Source PDF page 14 -->
+      <div class="ars-page" data-source-page="14">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“Jazz flight crew from IDS, what type of service would you like today?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Confirming your brakes are set and the aircraft is configured for spray.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Deicing starts now, stand by on this frequency for post de/anti-icing information.”</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 09/24/2025</footer>
+      </div>
+      <!-- Source PDF page 15 -->
+      <div class="ars-page" data-source-page="15">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Jazz flight #____ from IDS, standing by with required deicing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Deicing complete, post deicing check complete. All personnel and equipment are safely away from your aircraft. Hold position and contact Ground Control for taxi instructions”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Jazz flight #____ from IDS, standing by with required deicing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“Deicing complete. Type 4 application of Clariant Safewing MP 4 Launch at 100%, began at ___:___hrs. Post de/anti-icing check complete. All personnel and equipment are safely away from your aircraft. Hold position and contact Ground Control for taxi instructions”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 09/24/2025</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-jetblue" aria-labelledby="ars-jetblue-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-jetblue-title" tabindex="-1">JetBlue</h2>
+      <!-- Source PDF page 16 -->
+      <div class="ars-page" data-source-page="16">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>IDS to “Jet Blue A/C #____ please configure with brakes set, advise what type of service that you require, and advise when ready.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Jet Blue A/C #____ confirm that you require a one step process (or two step process, if conditions warrant).</p>
+          <p class="ars-note">Note: If a two step (T-1 or T-4) process is required, ask crew if the A/C needs to be reconfigured after the Type 1 application.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Roger Jet Blue. We are approaching the aircraft (note: if two step is required add, “We will advise before the start of step two.”). Please remain on this frequency for your post de/anti-icing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 9/03/25</footer>
+      </div>
+      <!-- Source PDF page 17 -->
+      <div class="ars-page" data-source-page="17">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Jet Blue A/C #____ from IDS, post application check complete.</p>
+          <h4>Type 1 Response</h4>
+          <p>“We sprayed Type 1 at a ____% mix at __:__ local time. Personnel and equipment are clear of aircraft.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Correct readback, please hold position and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Jet Blue A/C #____ from IDS, post application check complete.</p>
+          <h4>Type 4 Response</h4>
+          <p>“We sprayed Type 4, 100% at __:__ local time. The Type 4 Clariant Safewing MP 4 Launch. All personnel and equipment are clear of aircraft.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Correct readback, please hold position and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 9/3/25</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-steel" aria-labelledby="ars-steel-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-steel-title" tabindex="-1">Air National Guard (STEEL)</h2>
+      <!-- Source PDF page 18 -->
+      <div class="ars-page" data-source-page="18">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“IDS to (STEEL) ________.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“(STEEL) _______. Confirm brakes are set, your control column is full forward, out board engines shut down, and your aircraft is configured for deicing.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Roger. Confirming your brakes are set. Deicing equipment is approaching the aircraft. We shall notify you of any issues or delays.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 09/23/2024</footer>
+      </div>
+      <!-- Source PDF page 19 -->
+      <div class="ars-page" data-source-page="19">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“IDS to (STEEL) ______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Type 1 fluid was used at a _____% mixture. Final fluid application start time was _______ Post deicing check complete and the aircraft is clean. My name is ______; my employee number is _______. The local time is _________(24hour). A total of ___ gallons were used. Our equipment is clear of your aircraft, you may proceed with engine start. We will provide firewatch while you do so.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>You are clear to contact ground for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“IDS to (STEEL)______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>Type 4 fluid was used at 100%. Final fluid application start time was _______ on the (left or right) wing. Post anti-icing check complete. My name is_______; my employee number is ________ The local time is ___________(24hour). A total of ___ gallons of Type 1 and ___ gallons of Type 4 were used. Our equipment is clear of your aircraft, you may proceed with engine start. We will provide firewatch while you do so.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>You are clear to contact ground for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 09/23/2024</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-southwest" aria-labelledby="ars-southwest-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-southwest-title" tabindex="-1">Southwest</h2>
+      <!-- Source PDF page 20 -->
+      <div class="ars-page" data-source-page="20">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“Southwest nose#____ from IDS.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Please confirm your brakes are set.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Understand your brakes are set, we will move into position while you configure.”</p>
+          <p class="ars-response">Aircraft response: Will be “engines off or engines running, *deicing only, **Type 1 holdover, **Type 4 holdover, and any other specific instructions. “Aircraft configured, clear to begin.”</p>
+          <p>“Southwest nose #____ understand your are configured for (*, **, or ***). Please standby on this frequency for your (*, **, or ***) information.</p>
+          <p class="ars-note">No Type 4 is required on the vertical tail or any part of winglets</p>
+          <p class="ars-note">*Removal of contamination with use of any fluid/air combination with no active precipitation. Provides no holdover time.</p>
+          <p class="ars-note">** Use of conventional application of Type 1 to apply a limited holdover time.</p>
+          <p class="ars-note">***Type 4 holdover for maximum anti-icing capability.</p>
+        </section>
+      <footer>Reference only · Revised 1/26/25</footer>
+      </div>
+      <!-- Source PDF page 21 -->
+      <div class="ars-page" data-source-page="21">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Southwest nose # _____from IDS.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Southwest nose #____. Clean aircraft check complete. Our equipment is clear of your aircraft, please hold and contact ground for taxi instructions.</p>
+          <h4>Type 1 Holdover Communication</h4>
+          <p>“Southwest nose #____, final fluid application start time was XX:XX local time. Clean aircraft check complete. Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Type 4 Holdover Communication</h3>
+          <p>Southwest nose # _____from IDS.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>Southwest nose #____you have been anti-iced with Type 4 Clariant Safewing MP 4 Launch at 100% starting at XX:XX local time. Clean aircraft check complete. Our equipment is clear of your aircraft, please hold and contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 1/26/2025</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-sun-country" aria-labelledby="ars-sun-country-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-sun-country-title" tabindex="-1">Sun Country Airlines</h2>
+      <!-- Source PDF page 22 -->
+      <div class="ars-page" data-source-page="22">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“Aircraft tail number ________ from IDS. Advise brakes set and confirgured for deice.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Aircraft tail number _______ what treatment do you require today?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Aircraft tail number _______ copy, we will apply type ( 1 or 1/4)”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Roger, aircraft tail number ______ we are moving into position, stay on this frequency and we will respond with your post de/anti-icing report.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgement is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 20SEP2023</footer>
+      </div>
+      <!-- Source PDF page 23 -->
+      <div class="ars-page" data-source-page="23">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“Aircraft tail number _______ standing by with your post de-icing report.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Aircraft tail number _____ , Type 1 fluid application began at ____ local time with a freezepoint of ___F. We used Inland Technologies Safetemp ES Plus at __%. No Type 4 fluid was applied. Your critical surfaces are clear of contaminants. Our equipment is clear of your aircraft, please contact Ground Control for taxi instructions (from pad/slot).”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“Aircraft tail number _______ standing by with your post anti-icing report.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“ Aircraft tail number ______ , final Type 4 fluid application began at ____ local time using Clariant Safewing MP 4 Launch at 100% concentration. Your critical surfaces are clear of contaminatts. Our equipment is clear of your aircraft, please contact Ground Control for taxi instructions (from pad/slot).”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 20SEP2023</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-united" aria-labelledby="ars-united-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-united-title" tabindex="-1">United</h2>
+      <!-- Source PDF page 24 -->
+      <div class="ars-page" data-source-page="24">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“United flight #____ from IDS.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are standing by to deice your aircraft using type__ fluid in the final step. Is this correct?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Confirming that your brakes are set and your aircraft is configured for deicing.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Approaching aircraft please stand by on this frequency.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 10/1/2024</footer>
+      </div>
+      <!-- Source PDF page 25 -->
+      <div class="ars-page" data-source-page="25">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“United flight #___ from IDS, standing by with required deicing information”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Aircraft deiced using Type 1. Start time of last step was ______local time. Post application check complete, all critical aircraft surfaces are free of frozen contamination (tactile completed-when necessary).</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“All of our equipment is clear of your aircraft, please hold and contact Ground Control for taxi information.”</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“United flight #___ from IDS, standing by with required de/anti-icing information”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“Aircraft anti-iced using Clariant Safewing MP 4 Launch, Type 4, at 100%. Start time of last step was_________ local time. Post application check complete, all critical aircraft surfaces are free of frozen contamination (tactile completed-when necessary).</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“All of our equipment is clear of your aircraft, please hold and contact Ground Control for taxi information.”</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 10/1/2024</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-ups" aria-labelledby="ars-ups-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-ups-title" tabindex="-1">UPS</h2>
+      <!-- Source PDF page 26 -->
+      <div class="ars-page" data-source-page="26">
+        <section class="ars-script">
+          <h3>Pre De/Anti-Icing Communication</h3>
+          <p>“UPS flight ______, tail____, from IDS”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are standing by to de/anti-ice your aircraft using a type (1/4) propylene glycol fluid in the final step. Is this correct?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Confirming that your brakes are set and your aircraft is configured for de/anti-icing”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“We are approaching your aircraft; please stand by on this frequency.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 9/2/14</footer>
+      </div>
+      <!-- Source PDF page 27 -->
+      <div class="ars-page" data-source-page="27">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“UPS flight ____, tail____, from IDS, standing by with required deicing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Captain, the post deicing check has been completed Inland Technologies Safetemp ES Plus Type 1 propylene glycol was used at a mixture of _______%. Your holdover start time is _____ local.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Our equipment is clear of your aircraft, contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“UPS flight ____, tail____, from IDS, standing by with required de/anti-icing information.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>“Captain, the post anti-icing check has been completed. You were anti-iced with Clariant Safewing MP 4 Launch Type 4 propylene glycol, fluid at 100%. Your holdover start time is ___ local.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Our equipment is clear of your aircraft, contact Ground Control for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 9/2/14</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-pit" aria-labelledby="ars-pit-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-pit-title" tabindex="-1">911th Airlift Wing (PIT)</h2>
+      <!-- Source PDF page 28 -->
+      <div class="ars-page" data-source-page="28">
+        <section class="ars-script">
+          <h3>Pre-Deice Communication</h3>
+          <p>“IDS to (PIT) ________.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“(PIT) _______. Confirm when your brakes are set, then when aircraft is in normal engine thrust, and your aircraft is configured for deicing.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Roger. We confirm your brakes are set. Deicing equipment is approaching the aircraft and we are standing by for complete configuration.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“Roger, standby on this frequency and we’ll advise when to place aircraft into reverse idle thrust.”</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Caution: Acknowledgment is required from flight crew before approaching aircraft.</p>
+        </section>
+      <footer>Reference only · Revised 10/03/2026</footer>
+      </div>
+      <!-- Source PDF page 29 -->
+      <div class="ars-page" data-source-page="29">
+        <div class="ars-columns">
+        <section class="ars-script ars-deice">
+          <h3>Post Deicing Communication</h3>
+          <p>“IDS to (PIT) ______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>“Type 1 fluid was used at a _____% mixture. Final fluid application start time was _______ Post deicing check complete and the aircraft is clean. My name is ______; my employee number is _______. The local time is _________(24hour). A total of ___ gallons were used. Our equipment is clear of your aircraft, you may proceed with engine start.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>You are clear to contact ground for taxi instructions.”</p>
+        </section>
+        <section class="ars-script ars-anti">
+          <h3>Post Anti-Icing Communication</h3>
+          <p>“IDS to (PIT)______. Are you ready to copy the post de/anti-ice report?”</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 4 Response</h4>
+          <p>Type 4 fluid was used at 100%. Final fluid application start time was _______ on the (left or right) wing. Post anti-icing check complete. My name is_______; my employee number is ________ The local time is ___________(24hour). A total of ___ gallons of Type 1 and ___ gallons of Type 4 were used. Our equipment is clear of your aircraft, you may proceed with engine start.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>You are clear to contact ground for taxi instructions.”</p>
+          <p class="ars-response">Aircraft response</p>
+        </section>
+        </div>
+      <footer>Reference only · Revised 10/03/2026</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
+    <section class="page airline-readbacks" id="ars-mountain-air-cargo" aria-labelledby="ars-mountain-air-cargo-title">
+      <button class="back-button ars-top" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+      <h2 id="ars-mountain-air-cargo-title" tabindex="-1">Mountain Air Cargo</h2>
+      <!-- Source PDF page 30 -->
+      <div class="ars-page" data-source-page="30">
+        <section class="ars-script">
+          <h3>Pre-Deicing Communications</h3>
+          <p>Mountain (flight number) ______ from IDS.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>We are standing by to deice your aircraft using a type ____ fluid in the final step is this correct?</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>Confriming that your brakes are set and the aircraft is configured for deicing.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p class="ars-note">Note: The pilot “may” ask for a tactile inspection at their discretion.</p>
+        </section>
+      <footer>Reference only · February 8, 2024</footer>
+      </div>
+      <!-- Source PDF page 31 -->
+      <div class="ars-page" data-source-page="31">
+        <section class="ars-script">
+          <h3>Post Deicing Communications</h3>
+          <p>Mountain (flight number) ____, standing by with required de/anti-icing information.</p>
+          <p class="ars-response">Aircraft response</p>
+          <h4>Type 1 Response</h4>
+          <p>Aircraft was deiced using Type 1 fluid. Start time of final step was ____.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>“All of our equipment is clear of your aircraft, contact Ground Control for taxi instructions.”</p>
+          <h4>Type 4 Response</h4>
+          <p>Aircraft was anti-iced using Clariant Safewing MP 4 Launch Type 4 fluid at 100%. Start time of the final step was ____.</p>
+          <p class="ars-response">Aircraft response</p>
+          <p>Our equipment is clear of your aircraft, contact Ground Control for taxi instructions.</p>
+        </section>
+      <footer>Reference only · February 8, 2024</footer>
+      </div>
+      <button class="back-button" type="button" onclick="showPage('script-book')">← Back to Script Book</button>
+    </section>
+
     <!-- PDFS -->
     <div class="page" id="pdfs">
       <button class="back-button" onclick="showPage('menu')" aria-label="Back to menu">← Back</button>
@@ -874,6 +1649,11 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
       if(p==='batch') restoreBatchPage();
 
       restorePageInputs(p);
+
+      if (p === 'script-book' || page?.classList.contains('airline-readbacks')) {
+        window.scrollTo(0, 0);
+        page.querySelector('h2').focus({ preventScroll: true });
+      }
     }
 
     function saveCurrentPage(pageId){ localStorage.setItem('currentPage', pageId); }
@@ -1048,10 +1828,7 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
           batchResultsData = resultsData.results || [];
 
           if (batchResultsData.length) {
-            const wantedMix = batchResultsData[0]?.wantedMix || 0;
-            const wantedVol = batchResultsData[0]?.wantedVolume || null;
-
-            displayBatchResults(batchResultsData, wantedMix, wantedVol);
+            displayBatchResults(batchResultsData);
 
             const timestamp = new Date(resultsData.timestamp);
             const resultsDiv = document.getElementById('batch-results');
@@ -1320,12 +2097,7 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
         });
       }
 
-      const useTopOff = document.getElementById('batch-use-topoff')?.checked || false;
-      displayBatchResults(
-        results,
-        wantedMixPct,
-        (currentBatchMode === 'increase-volume' && !useTopOff) ? parseFloat(document.getElementById('batch-want-vol').value) : null
-      );
+      displayBatchResults(results);
 
       saveBatchInputs();
       saveBatchResults();
@@ -1551,10 +2323,11 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
     }
 
     // ========== RESULTS RENDER / SORT ==========
-    function displayBatchResults(results, wantedMix, wantedVol){
+    function displayBatchResults(results){
       batchResultsData = results;
       document.getElementById('batch-sort-controls').style.display = 'block';
-      renderBatchResults(results, wantedMix, wantedVol);
+      const defaultButton = document.querySelector('#batch-sort-controls .sort-btn');
+      sortBatchResults('default', defaultButton);
     }
 
     function sortBatchResults(sortType, btnEl){
@@ -1571,35 +2344,26 @@ Format: Truck ID, Total Gallons, Freeze Point (°C) OR Percentage"
         btnEl.classList.add('active');
       }
 
-      let sorted = [...batchResultsData];
-
-      switch(sortType){
-        case 'pump-out':
-          sorted.sort((a,b)=>((b.pumpOutAmount>0)?1:0)-((a.pumpOutAmount>0)?1:0));
-          break;
-        case 'water-only':
-          sorted.sort((a,b)=>(((b.pumpOutMode==='water-only' && Math.round(b.typeIToAdd)===0)?1:0)-((a.pumpOutMode==='water-only' && Math.round(a.typeIToAdd)===0)?1:0)));
-          break;
-        case 'glycol-only':
-          sorted.sort((a,b)=>(((b.pumpOutMode==='glycol-only' && Math.round(b.waterToAdd)===0)?1:0)-((a.pumpOutMode==='glycol-only' && Math.round(a.waterToAdd)===0)?1:0)));
-          break;
-        case 'mixed':
-          sorted.sort((a,b)=>(((!b.pumpOutMode || b.pumpOutAmount===0)?1:0)-((!a.pumpOutMode || a.pumpOutAmount===0)?1:0)));
-          break;
-        case 'largest-diff':
-          sorted.sort((a,b)=>Math.abs(b.wantedMix-b.currentMix)-Math.abs(a.wantedMix-a.currentMix));
-          break;
-        default:
-          // keep
-          break;
+      const sorted = [...batchResultsData];
+      const hasWater = result => Math.round(result.waterToAdd || 0) > 0;
+      const hasGlycol = result => Math.round(result.typeIToAdd || 0) > 0;
+      const scores = {
+        'pump-out': result => Number(result.pumpOutAmount > 0),
+        'water-only': result => Number(hasWater(result) && !hasGlycol(result)),
+        'glycol-only': result => Number(hasGlycol(result) && !hasWater(result)),
+        'mixed': result => Number(hasWater(result) && hasGlycol(result)),
+        'largest-diff': result => Math.abs(result.wantedMix - result.currentMix)
+      };
+      const score = scores[sortType];
+      if (score) {
+        const rank = result => result.success ? score(result) : -1;
+        sorted.sort((a, b) => rank(b) - rank(a));
       }
 
-      const wantedMix = sorted[0]?.wantedMix || 0;
-      const wantedVol = sorted[0]?.wantedVolume || 0;
-      renderBatchResults(sorted, wantedMix, wantedVol);
+      renderBatchResults(sorted);
     }
 
-    function renderBatchResults(results, wantedMix, wantedVol){
+    function renderBatchResults(results){
       const resultsDiv = document.getElementById('batch-results');
 
       const successCount = results.filter(r=>r.success).length;
